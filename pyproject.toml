@@ -1,0 +1,14 @@
+[project]
+name = "asset-pro"
+version = "0.1.0"
+requires-python = ">=3.13"
+dependencies = [
+    "arch>=8.0.0",
+    "matplotlib>=3.10.7",
+    "numpy>=2.3.5",
+    "pandas>=2.3.3",
+    "scipy>=1.16.3",
+    "seaborn>=0.13.2",
+    "statsmodels>=0.14.5",
+    "yfinance>=0.2.66",
+]
