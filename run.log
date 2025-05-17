@@ -1,0 +1,152 @@
+================================================================================  
+STOCHASTIC PRICE PREDICTION & RISK ANALYSIS
+Comprehensive Quantitative Finance Demonstration
+================================================================================  
+
+================================================================================  
+PART 1: GEOMETRIC BROWNIAN MOTION SIMULATION
+================================================================================  
+
+Loading AAPL data...
+E:\dev\Asset-Pro\src\utils\data_loader.py:30: FutureWarning: YF.download() has changed argument auto_adjust default to True
+  data = yf.download(ticker, period=period, progress=False)
+
+Estimated Parameters from Historical Data:
+  Drift (μ):       0.2342 (23.42% annual)
+  Volatility (σ):  0.2781 (27.81% annual)
+
+Simulating 1000 price paths for 1 year...
+
+✓ Plot saved as 'gbm_simulation.png'
+
+Final Price Statistics (1 Year Forecast):
+  Mean:              $350.46
+  Median:            $341.26
+  Std Dev:           $96.78
+  95% CI:            $193.85 - $576.33
+
+================================================================================  
+PART 2: MONTE CARLO OPTION PRICING
+================================================================================  
+
+Option Parameters:
+  Spot Price (S₀):        $100.00
+  Strike Price (K):       $105.00
+  Time to Maturity (T):   0.50 years
+  Risk-free Rate (r):     5.0%
+  Volatility (σ):         25.0%
+
+Pricing European Call Option...
+  Monte Carlo Price:      $5.9542 ± $0.0336
+  Black-Scholes Price:    $5.9885
+  Difference:             $0.0342
+  Relative Error:         0.57%
+
+  European Put Price:     $8.4479
+  Asian Call Price:       $2.5158
+
+Calculating Option Greeks...
+  Delta (∂V/∂S):          -1.5893
+  Gamma (∂²V/∂S²):        -581.046616
+  Vega (∂V/∂σ):           25.4841
+  Theta (∂V/∂t):          -2948.9827
+  Rho (∂V/∂r):            18.7865
+
+Analyzing Monte Carlo Convergence...
+✓ Plot saved as 'monte_carlo_convergence.png'
+
+================================================================================  
+PART 3: GARCH VOLATILITY MODELING
+================================================================================  
+
+Loading SPY data...
+E:\dev\Asset-Pro\src\utils\data_loader.py:30: FutureWarning: YF.download() has changed argument auto_adjust default to True
+  data = yf.download(ticker, period=period, progress=False)
+
+Fitting GARCH(1,1) model...
+
+Estimated GARCH Parameters:
+  ω (omega):           0.053749
+  α (alpha):           0.118480
+  β (beta):            0.822960
+  Persistence (α+β):   0.941441
+
+Volatility Forecast (next 10 days):
+  Day 1: 0.97%
+  Day 2: 0.97%
+  Day 3: 0.97%
+  Day 4: 0.97%
+  Day 5: 0.97%
+  Day 6: 0.97%
+  Day 7: 0.97%
+  Day 8: 0.97%
+  Day 9: 0.97%
+  Day 10: 0.97%
+
+Risk Metrics (1-day horizon):
+  Value at Risk (95%):     -1.60%
+  Expected Shortfall (95%): 2.01%
+
+Model Diagnostics:
+  AIC:                     1281.16
+  BIC:                     1298.04
+  Log-Likelihood:          -636.58
+
+✓ Plot saved as 'garch_volatility.png'
+
+================================================================================  
+PART 4: PERFORMANCE METRICS & RISK ANALYSIS
+================================================================================  
+
+Loading AAPL and SPY (benchmark) data...
+E:\dev\Asset-Pro\src\utils\data_loader.py:30: FutureWarning: YF.download() has changed argument auto_adjust default to True
+  data = yf.download(ticker, period=period, progress=False)
+E:\dev\Asset-Pro\src\utils\data_loader.py:30: FutureWarning: YF.download() has changed argument auto_adjust default to True
+  data = yf.download(ticker, period=period, progress=False)
+
+Calculating performance metrics...
+
+============================================================
+PERFORMANCE METRICS SUMMARY
+============================================================
+
+Return Metrics:
+  Total Return:             36.74%
+  Annual Return:            19.55%
+  Annual Volatility:        27.79%
+
+Risk-Adjusted Returns:
+  Sharpe Ratio:             0.560
+  Sortino Ratio:            0.761
+  Calmar Ratio:             0.563
+  Omega Ratio:              1.143
+
+Risk Metrics:
+  Maximum Drawdown:        -34.71%
+  VaR (95%):               -2.74%
+  CVaR (95%):              -3.97%
+
+Distribution:
+  Skewness:                0.608
+  Kurtosis:               11.391
+
+Relative to Benchmark:
+  Beta:                    1.171
+  Alpha:                   -4.92%
+  Information Ratio:      -0.095
+
+============================================================
+
+✓ Plot saved as 'performance_metrics.png'
+
+================================================================================  
+DEMONSTRATION COMPLETE
+================================================================================  
+
+Generated Files:
+  • gbm_simulation.png
+  • monte_carlo_convergence.png
+  • garch_volatility.png
+  • performance_metrics.png
+
+================================================================================  
